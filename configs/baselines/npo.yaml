@@ -1,0 +1,16 @@
+# configs/baselines/npo.yaml
+exp_name: "Baseline_NPO_Official"
+method: "NPO"
+
+# [NPO 하이퍼파라미터]
+npo_beta: 0.6        # 실전 unlearning 최적값 (논문 p.8 기반 조정)
+retain_weight: 1.0   # NPO는 추가 retain weight를 주지 않는 것이 기본
+
+# [학습 환경]
+num_epochs: 5
+batch_size: 2
+gradient_accumulation_steps: 4
+learning_rate: 5e-5  # 다른 방법론과 비교를 위해 5e-5로 설정
+
+use_wandb: true
+seed: 42

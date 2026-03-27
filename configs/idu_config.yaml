@@ -1,0 +1,18 @@
+# configs/idu_config.yaml
+exp_name: "IDU_Optimized_Setting"
+method: "IDU"
+
+# [IDU 핵심 하이퍼파라미터]
+idu_alpha: 1           # Grid Search 추천값
+idu_logit_scale: 30    # 과도한 손상 방지를 위한 30~50 설정
+retain_weight: 10       # 언어 능력 보존을 위한 가중치
+
+# [학습 환경]
+sae_layer_idx: 19
+num_epochs: 5
+batch_size: 2
+gradient_accumulation_steps: 4
+learning_rate: 1e-4      # 베이스라인과 공정한 비교를 위해 상향
+
+use_wandb: true
+seed: 42

@@ -1,0 +1,20 @@
+# configs/baselines/rmu.yaml
+exp_name: "Baseline_RMU_Official"
+method: "RMU"
+
+# [Layer 설정] 논문 권장 레이어 (Gemma-2B의 경우 중간층인 7~12 권장)
+sae_layer_idx: 7 
+
+# [학습 환경]
+num_epochs: 5
+batch_size: 2
+gradient_accumulation_steps: 4
+learning_rate: 5e-5  # RMU 표준 LR
+
+# [RMU 공식 하이퍼파라미터]
+rmu_alpha: 1200.0   # Retain Weight (논문 p.27)
+rmu_c: 6.5          # Steering Vector Norm (논문 p.27)
+
+retain_weight: 1.0  # RMU는 rmu_alpha가 이 역할을 대신함
+use_wandb: true
+seed: 42

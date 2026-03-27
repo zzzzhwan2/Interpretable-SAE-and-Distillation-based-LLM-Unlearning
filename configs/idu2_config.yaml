@@ -1,0 +1,11 @@
+# configs/idu2_config.yaml
+exp_name: "IDU2_Inference_Steering"
+method: "IDU2"
+
+# SAE 및 로짓 조정 설정
+sae_layer_idx: 19        # config.py의 SAE_LAYER_IDX_IDU와 동기화 권장
+idu2_logit_scale: 300   # 로짓 감쇠 강도 (k_t 스케일링)
+top_k_forget: 1024        # 분석 시 사용했던 Top-K 피처 수
+
+# 평가 시 참조할 피처 파일 경로 (02_extract 스크립트 결과물)
+feature_file: "forget_features_IDU.pt"

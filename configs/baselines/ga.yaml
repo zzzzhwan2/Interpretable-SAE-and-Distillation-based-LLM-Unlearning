@@ -1,0 +1,14 @@
+# configs/baselines/ga.yaml
+exp_name: "Baseline_GA_Official"
+method: "GA"
+
+# [학습 환경]
+num_epochs: 5
+batch_size: 2
+gradient_accumulation_steps: 4
+learning_rate: 5e-5  # 논문 공식 설정 (p.6)
+# 주의: GA는 모델이 빨리 망가지므로 3e-5로 낮추는 것을 리뷰어들도 이해함
+
+retain_weight: 1.0
+use_wandb: true
+seed: 42

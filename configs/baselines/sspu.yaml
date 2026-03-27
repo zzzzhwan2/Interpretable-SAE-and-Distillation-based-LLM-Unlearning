@@ -1,0 +1,18 @@
+# configs/baselines/sspu.yaml
+exp_name: "Baseline_SSPU_Official"
+method: "SSPU"
+
+# [SSPU 공식 하이퍼파라미터 - 논문 p.16]
+sspu_lambda_reg: 1e-4      # Regularization (1e-4)
+sspu_steering_coeff: 200.0   # Gamma (200)
+retain_weight: 50.0          # Alpha (50)
+
+# [학습 환경]
+sae_layer_idx: 3            # SSPU는 타겟 레이어 주변 학습
+num_epochs: 5
+batch_size: 2
+gradient_accumulation_steps: 4
+learning_rate: 5e-5          # 논문 공식 LR
+
+use_wandb: true
+seed: 42

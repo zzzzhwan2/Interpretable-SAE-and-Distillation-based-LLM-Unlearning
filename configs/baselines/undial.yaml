@@ -1,0 +1,15 @@
+# configs/baselines/undial.yaml
+exp_name: "Baseline_UnDIAL_Official"
+method: "UNDIAL"
+
+# [UnDIAL 하이퍼파라미터 - 논문 p.6]
+undial_alpha: 10.0   # Scaling Factor
+
+# [학습 환경]
+num_epochs: 5
+batch_size: 2
+gradient_accumulation_steps: 4
+learning_rate: 3e-5  # 논문 분석 결과 최적 LR (논문 p.3)
+
+use_wandb: true
+seed: 42
